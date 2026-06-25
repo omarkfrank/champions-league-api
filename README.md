@@ -500,6 +500,226 @@ Desenvolvido por **Mark Frank** como projeto de portfólio backend com foco em *
 
 ---
 
+## 📚 Referências Técnicas e Bibliográficas
+
+Este projeto foi desenvolvido com base em boas práticas modernas de desenvolvimento backend, arquitetura em camadas, Clean Architecture, princípios de responsabilidade única, validação de dados, segurança em APIs REST, documentação técnica e testes automatizados.
+
+As referências abaixo foram utilizadas como base conceitual, técnica e bibliográfica para apoiar decisões de arquitetura, organização do código, segurança, documentação e qualidade do projeto.
+
+---
+
+### 🟢 Node.js e Runtime JavaScript
+
+- **Node.js Documentation**
+  Documentação oficial do Node.js, utilizada como referência para runtime, módulos nativos, execução de aplicações server-side e recursos internos da plataforma.
+  https://nodejs.org/en/docs
+
+- **Node.js Test Runner**
+  Referência oficial para o uso do módulo nativo `node:test`, utilizado nos testes automatizados do projeto.
+  https://nodejs.org/api/test.html
+
+- **Node.js Assert API**
+  Referência oficial para o uso do módulo `node:assert/strict`, aplicado nas validações dos testes unitários e de domínio.
+  https://nodejs.org/api/assert.html
+
+- **Node.js TypeScript Support**
+  Referência sobre integração entre Node.js e TypeScript, incluindo suporte a módulos, configurações e boas práticas de uso.
+  https://nodejs.org/api/typescript.html
+
+---
+
+### 🔵 TypeScript
+
+- **TypeScript Documentation**
+  Documentação oficial do TypeScript, utilizada como referência para tipagem estática, configuração do compilador, módulos e boas práticas de desenvolvimento.
+  https://www.typescriptlang.org/docs/
+
+- **TSConfig Reference**
+  Referência oficial das opções do `tsconfig.json`, utilizada para configurar `strict`, `moduleResolution`, `NodeNext`, `types`, `rootDir`, `outDir` e separação entre build e typecheck.
+  https://www.typescriptlang.org/tsconfig/
+
+---
+
+### ⚙️ Express e APIs REST
+
+- **Express.js Documentation**
+  Documentação oficial do Express, utilizada como base para criação de rotas, middlewares, controllers e estrutura da aplicação HTTP.
+  https://expressjs.com/
+
+- **Express Routing**
+  Referência oficial para organização de rotas HTTP, parâmetros de rota e separação entre endpoints da aplicação.
+  https://expressjs.com/en/guide/routing.html
+
+- **Express Middleware**
+  Referência oficial para uso de middlewares, aplicada no projeto em autenticação, tratamento de erros, logs e segurança.
+  https://expressjs.com/en/guide/using-middleware.html
+
+- **Express Security Best Practices**
+  Guia oficial de boas práticas de segurança para aplicações Express, utilizado como referência para proteção de headers, validação de entrada, CORS, rate limit e cuidados com ambiente de produção.
+  https://expressjs.com/en/advanced/best-practice-security.html
+
+- **Express Performance Best Practices**
+  Guia oficial de boas práticas de performance e confiabilidade em produção para aplicações Express.
+  https://expressjs.com/en/advanced/best-practice-performance.html
+
+- **Express Health Checks and Graceful Shutdown**
+  Referência para implementação de health check e encerramento gracioso da aplicação.
+  https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html
+
+---
+
+### 🧱 Arquitetura, Clean Code e Modelagem
+
+- **MARTIN, Robert C. — Clean Architecture: A Craftsman's Guide to Software Structure and Design.**
+  Referência conceitual para separação de responsabilidades, independência de frameworks, casos de uso, entidades e camadas de aplicação.
+
+- **MARTIN, Robert C. — Clean Code: A Handbook of Agile Software Craftsmanship.**
+  Referência para legibilidade, organização de código, nomes expressivos, funções pequenas e manutenção de software.
+
+- **EVANS, Eric — Domain-Driven Design: Tackling Complexity in the Heart of Software.**
+  Referência conceitual para modelagem de domínio, entidades, repositórios, regras de negócio e linguagem ubíqua.
+
+- **FOWLER, Martin — Patterns of Enterprise Application Architecture.**
+  Referência para padrões de arquitetura corporativa, camadas, repositórios, serviços de aplicação e separação entre domínio e infraestrutura.
+
+- **FOWLER, Martin — Dependency Injection.**
+  Referência conceitual para inversão de dependência e desacoplamento entre casos de uso e implementações concretas.
+  https://martinfowler.com/articles/injection.html
+
+---
+
+### ✅ Validação de Dados
+
+- **Zod Documentation**
+  Documentação oficial da biblioteca Zod, utilizada para validação de schemas, payloads HTTP e segurança na entrada de dados.
+  https://zod.dev/
+
+- **Zod GitHub Repository**
+  Repositório oficial da biblioteca Zod, utilizado como referência complementar para validação TypeScript-first.
+  https://github.com/colinhacks/zod
+
+---
+
+### 🔐 Segurança em APIs
+
+- **Helmet Documentation**
+  Referência da biblioteca Helmet, utilizada para adicionar headers HTTP de segurança em aplicações Express.
+  https://helmetjs.github.io/
+
+- **Helmet NPM Package**
+  Pacote oficial do Helmet no npm.
+  https://www.npmjs.com/package/helmet
+
+- **Express Rate Limit Documentation**
+  Referência da biblioteca `express-rate-limit`, utilizada para limitar requisições repetidas e reduzir abuso em endpoints públicos.
+  https://express-rate-limit.mintlify.app/
+
+- **OWASP API Security Top 10**
+  Referência de mercado para riscos comuns em APIs, como autenticação fraca, autorização incorreta, exposição excessiva de dados e falhas de validação.
+  https://owasp.org/www-project-api-security/
+
+---
+
+### 🧾 Autenticação e Tokens
+
+- **JWT Introduction — jwt.io**
+  Referência conceitual sobre JSON Web Tokens, estrutura de token, claims e assinatura.
+  https://jwt.io/introduction
+
+- **RFC 7519 — JSON Web Token (JWT)**
+  Especificação formal do padrão JSON Web Token.
+  https://www.rfc-editor.org/rfc/rfc7519
+
+- **Node.js Crypto API**
+  Referência oficial do módulo `node:crypto`, utilizado como base para assinatura HMAC SHA-256 no serviço de autenticação.
+  https://nodejs.org/api/crypto.html
+
+---
+
+### 📋 Documentação de API
+
+- **OpenAPI Specification**
+  Especificação oficial utilizada para documentar endpoints, schemas, parâmetros, autenticação e respostas da API.
+  https://swagger.io/specification/
+
+- **OpenAPI Initiative**
+  Fonte oficial da OpenAPI Initiative, mantida pela Linux Foundation, utilizada como referência para documentação padronizada de APIs HTTP.
+  https://www.openapis.org/
+
+- **Swagger Documentation**
+  Referência complementar para entendimento e estruturação de arquivos OpenAPI.
+  https://swagger.io/docs/specification/
+
+- **Postman Learning Center**
+  Referência para criação, importação e uso de collections e environments no Postman.
+  https://learning.postman.com/docs/introduction/overview/
+
+---
+
+### 🧪 Testes Automatizados
+
+- **Node.js Test Runner**
+  Referência oficial utilizada para estruturar testes com `node:test`, sem dependência obrigatória de frameworks externos.
+  https://nodejs.org/api/test.html
+
+- **Supertest NPM Package**
+  Biblioteca utilizada para testes de integração HTTP da API Express.
+  https://www.npmjs.com/package/supertest
+
+---
+
+### 📊 Logs e Observabilidade
+
+- **Pino Documentation**
+  Referência do logger Pino, utilizado para logs estruturados em JSON, úteis em ambientes de desenvolvimento, produção e observabilidade.
+  https://getpino.io/
+
+- **Pino GitHub Repository**
+  Repositório oficial do Pino, utilizado como referência complementar de configuração e uso.
+  https://github.com/pinojs/pino
+
+---
+
+### 🧩 Diagramas e Documentação Visual
+
+- **Mermaid Documentation**
+  Referência utilizada para criação dos diagramas UML e fluxos de arquitetura renderizados diretamente no GitHub.
+  https://mermaid.js.org/
+
+- **GitHub Markdown Documentation**
+  Referência para escrita e renderização de documentação em Markdown no GitHub.
+  https://docs.github.com/en/get-started/writing-on-github
+
+---
+
+### 🏟️ Contexto do Domínio
+
+- **UEFA Champions League — Official Website**
+  Referência pública sobre o contexto esportivo da Champions League, utilizada apenas como inspiração de domínio para modelagem de equipes, jogadores, partidas e classificação.
+  https://www.uefa.com/uefachampionsleague/
+
+> Observação: este projeto é educacional e foi desenvolvido para fins de estudo e portfólio. Os dados utilizados em seeds e exemplos são demonstrativos. O projeto não possui vínculo oficial com a UEFA ou com a Champions League.
+
+---
+
+### 🎯 Síntese das Decisões Técnicas
+
+As referências acima contribuíram para as seguintes decisões de projeto:
+
+- Uso de **Node.js + TypeScript** para construção de uma API tipada e moderna.
+- Uso de **Express** como framework HTTP leve e flexível.
+- Organização baseada em **Clean Architecture** e separação por módulos.
+- Aplicação de **Single Responsibility Principle** na divisão dos arquivos.
+- Separação entre **controllers**, **use cases**, **entities**, **repositories** e **infrastructure**.
+- Validação de entrada com **Zod**.
+- Segurança básica com **Helmet**, **CORS**, **Rate Limit** e autenticação por Bearer Token.
+- Testes com **node:test**, **assert** e **Supertest**.
+- Documentação técnica com **OpenAPI**, **Postman**, **REST Client**, **Markdown** e **Mermaid**.
+- Logs estruturados com **Pino**.
+- Preparação do projeto para evolução futura com banco de dados, Docker, deploy e integração com provedores externos.
+
+---
+
 ## 📄 Licença
 
 Este projeto está sob a licença MIT.
