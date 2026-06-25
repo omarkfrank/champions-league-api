@@ -1,0 +1,176 @@
+@baseUrl = http://localhost:3333/api/v1
+@rootUrl = http://localhost:3333
+@adminEmail = admin@champions.local
+@adminPassword = admin123
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Root
+GET {{rootUrl}}/
+
+# =====================================================
+# AUTH
+# =====================================================
+
+### Login Admin
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+# Depois de executar o login, as requisições protegidas abaixo usam:
+# Authorization: Bearer {{login.response.body.$.data.accessToken}}
+
+# =====================================================
+# TEAMS
+# =====================================================
+
+### List Teams
+GET {{baseUrl}}/teams
+
+### Create Team
+POST {{baseUrl}}/teams
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Real Madrid",
+  "country": "Spain",
+  "coach": "Xabi Alonso",
+  "stadium": "Santiago Bernabéu",
+  "foundedYear": 1902
+}
+
+### Find Team by ID
+GET {{baseUrl}}/teams/REPLACE_WITH_TEAM_ID
+
+### Update Team
+PUT {{baseUrl}}/teams/REPLACE_WITH_TEAM_ID
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+Content-Type: application/json
+
+{
+  "coach": "Updated Coach Name"
+}
+
+### Delete Team
+DELETE {{baseUrl}}/teams/REPLACE_WITH_TEAM_ID
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+
+# =====================================================
+# PLAYERS
+# =====================================================
+
+### List Players
+GET {{baseUrl}}/players
+
+### Create Player
+# Antes de enviar, crie uma equipe e substitua REPLACE_WITH_TEAM_ID pelo id retornado.
+POST {{baseUrl}}/players
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+Content-Type: application/json
+
+{
+  "teamId": "REPLACE_WITH_TEAM_ID",
+  "name": "Vinicius Junior",
+  "position": "FORWARD",
+  "shirtNumber": 7,
+  "nationality": "Brazil",
+  "birthDate": "2000-07-12"
+}
+
+### Find Player by ID
+GET {{baseUrl}}/players/REPLACE_WITH_PLAYER_ID
+
+### List Players by Team
+GET {{baseUrl}}/teams/REPLACE_WITH_TEAM_ID/players
+
+### Update Player
+PUT {{baseUrl}}/players/REPLACE_WITH_PLAYER_ID
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+Content-Type: application/json
+
+{
+  "shirtNumber": 11,
+  "position": "FORWARD"
+}
+
+### Delete Player
+DELETE {{baseUrl}}/players/REPLACE_WITH_PLAYER_ID
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+
+# =====================================================
+# MATCHES
+# =====================================================
+
+### List Matches
+GET {{baseUrl}}/matches
+
+### List Finished Matches
+GET {{baseUrl}}/matches?status=FINISHED
+
+### Schedule Match
+# Antes de enviar, crie duas equipes e substitua os ids abaixo.
+POST {{baseUrl}}/matches
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+Content-Type: application/json
+
+{
+  "homeTeamId": "REPLACE_WITH_HOME_TEAM_ID",
+  "awayTeamId": "REPLACE_WITH_AWAY_TEAM_ID",
+  "stage": "LEAGUE_PHASE",
+  "matchday": 1,
+  "matchDate": "2026-09-17T19:00:00.000Z"
+}
+
+### Find Match by ID
+GET {{baseUrl}}/matches/REPLACE_WITH_MATCH_ID
+
+### Register Match Result
+PATCH {{baseUrl}}/matches/REPLACE_WITH_MATCH_ID/result
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+Content-Type: application/json
+
+{
+  "homeScore": 3,
+  "awayScore": 1
+}
+
+### Delete Match
+DELETE {{baseUrl}}/matches/REPLACE_WITH_MATCH_ID
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+
+# =====================================================
+# STANDINGS
+# =====================================================
+
+### List Standings
+# A classificação é calculada automaticamente com base nas partidas FINISHED.
+GET {{baseUrl}}/standings
+
+# =====================================================
+# SEEDS
+# =====================================================
+
+### Seed Champions League Demo Data
+# Executa uma carga inicial de desenvolvimento com equipes, jogadores,
+# partidas finalizadas e partidas agendadas.
+POST {{baseUrl}}/seeds/champions-league
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+
+### List Seeded Teams
+GET {{baseUrl}}/teams
+
+### List Seeded Players
+GET {{baseUrl}}/players
+
+### List Seeded Matches
+GET {{baseUrl}}/matches
+
+### List Seeded Standings
+GET {{baseUrl}}/standings
